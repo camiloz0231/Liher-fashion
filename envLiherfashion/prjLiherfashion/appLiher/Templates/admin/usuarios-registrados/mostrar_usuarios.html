@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuarios</title>
+        <link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>USUARIOS</h1>
+            <div class="stats">
+                <div class="stat-item stat-total">
+                    <span>👥</span>
+                    <span>{{ usuarios|length }} Total de usuarios</span>
+                </div>
+                <div class="stat-item stat-active">
+                    <span>✅</span>
+                    <span>{{ usuarios_activos }} usuarios activos</span>
+                </div>
+                <div class="stat-item stat-inactive">
+                    <span>❌</span>
+                    <span>{{ usuarios_inactivos }} usuarios inactivos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Buscar por nombre o correo electrónico">
+            </div>
+            <div class="filters">
+                <select class="filter-select">
+                    <option>Todos los estados</option>
+                    <option>Activos</option>
+                    <option>Inactivos</option>
+                </select>
+                <select class="filter-select">
+                    <option>Todos los roles</option>
+                    <option>Administrador</option>
+                    <option>Usuario</option>
+                </select>
+                <select class="filter-select">
+                    <option>Todas las fechas</option>
+                    <option>Última semana</option>
+                    <option>Último mes</option>
+                </select>
+            </div>
+            <a href="{% url 'registro_usuario' %}" class="btn-add">Agregar Usuario</a>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            {% if usuarios %}
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Correo electrónico</th>
+                            <th>Rol</th>
+                            <th>Estado de cuenta</th>
+                            <th>Fecha de creación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario in usuarios %}
+                        <tr>
+                            <td>
+                                <div class="user-name">{{ usuario.usuario }}</div>
+                            </td>
+                            <td>
+                                <div class="user-email">{{ usuario.correo_electronico }}</div>
+                            </td>
+                            <td>
+                                <span class="role-badge {% if usuario.rol == 'Administrador' %}role-admin{% else %}role-usuario{% endif %}">
+                                    {{ usuario.rol }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="status-indicator {% if usuario.is_active %}status-active{% else %}status-inactive{% endif %}">
+                                    <span class="status-dot"></span>
+                                    {% if usuario.is_active %}Activo{% else %}Inactivo{% endif %}
+                                </div>
+                            </td>
+                            <td>
+                                {% if usuario.date_joined %}
+                                    {{ usuario.date_joined|date:"d/m/Y" }}
+                                {% else %}
+                                    12/02/2025
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a href="#" class="btn-action btn-view">Ver</a>
+                                    <a href="{% url 'editar_usuario' usuario.idusuarios %}" class="btn-action btn-edit">Editar</a>
+                                    {% if usuario.is_active %}
+                                    {% else %}
+                                       
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No hay usuarios registrados</h3>
+                    <p>Comienza agregando tu primer usuario al sistema</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad básica de búsqueda
+        document.querySelector('.search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.users-table tbody tr');
+            
+            rows.forEach(row => {
+                const userName = row.querySelector('.user-name').textContent.toLowerCase();
+                const userEmail = row.querySelector('.user-email').textContent.toLowerCase();
+                
+                if (userName.includes(searchTerm) || userEmail.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Funcionalidad de filtros (básica)
+        document.querySelectorAll('.filter-select').forEach(select => {
+            select.addEventListener('change', function() {
+                // Aquí puedes implementar la lógica de filtrado
+                console.log('Filtro cambiado:', this.value);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liher Fashion - Regístrate</title>
+    <link rel="stylesheet" href="{% static 'css/registros.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor-logo">
+            <img src="{% static 'Img/1.png' %}" alt="Liher Fashion Logo" class="imagen-logo">
+            <h1 class="texto-logo">Liher Fashion</h1>
+        </div>
+    </header>
+
+    <div class="barra-rosa"></div>
+
+    <main class="contenido-principal">
+        <h1>Regístrate</h1>
+
+        <div class="contenedor-formulario-registro">
+            <div class="titulo-formulario">Validar correo electrónico y crea una contraseña</div>
+
+            <form action="{% url 'registro_usuario' %}" method="post">
+                {% csrf_token %}
+                {# Mensajes de Django, si los hay #}
+                {% if messages %}
+                   
+                {% endif %}
+
+                {# Renderiza los campos del formulario. form.as_p es para párrafos. #}
+                {# Si quieres más control sobre el HTML, puedes renderizar campo por campo: #}
+                {# <div class="campo-formulario"> #}
+                {#     <label for="{{ form.usuario.id_for_label }}">Usuario:</label> #}
+                {#     {{ form.usuario }} #}
+                {# </div> #}
+                {# ... y así sucesivamente para correo_electronico y password #}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="boton-crear">Crear</button>
+                <button type="button" class="boton-volver">
+                    <a href="{% url 'inicio' %}">Volver</a>
+                </button>
+            </form>
+        </div>
+
+        <div class="texto-terminos">
+            Al iniciar o crear un cuenta aceptas <a href="#">términos y condiciones</a>, <a href="#">términos y condiciones marketplace</a> y autorizas el <a href="#">tratamiento de tus datos personales</a> con las <a href="#">siguientes condiciones</a>.
+        </div>
+    </main>
+    <script>
+        // JavaScript para el ojo de la contraseña (si lo tenías en tu CSS/JS)
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.querySelector('.icono-ojo');
+            const passwordInput = document.querySelector('.input-contrasena');
+
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    // Opcional: Cambiar el icono del ojo
+                    this.classList.toggle('open');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

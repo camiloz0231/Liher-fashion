@@ -1,0 +1,234 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>liher Fashion - Carrito</title>
+    <link rel="stylesheet" href="{% static 'css/carrito.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/vistaPago.css' %}">
+</head>
+
+<body>
+    <!-- Cabecera de la página -->
+    <header class="cabecera">
+        <!-- Logo de la tienda -->
+        <div class="logo">
+            <img src="{% static 'Img/1.png' %}"" alt="Logo de liher Fashion">
+            <span>liher Fashion</span>
+        </div>
+        
+        <!-- Indicador de progreso del proceso de compra -->
+        <div class="progreso-compra">
+            <!-- Paso 1: Carrito (activo) -->
+            <div class="paso-compra activo">
+                <div class="icono-paso">
+                  <i class="fas fa-shopping-cart"></i>
+                </div>
+                <span>Carrito</span>
+            </div>
+            
+            <!-- Línea de progreso -->
+            <div class="linea-progreso"></div>
+            
+            <!-- Paso 2: Identificación -->
+              <div class="paso-compra">
+                <div class="icono-paso">
+                  <i class="fas fa-user"></i>
+                </div>
+                <span>Identificación</span>
+            </div>
+</div>
+            
+            <!-- Línea de progreso -->
+            <div class="linea-progreso"></div>
+            
+            <!-- Paso 3: Entrega -->
+            <div class="paso-compra">
+                <div class="icono-paso">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <span>Entrega</span>
+            </div>
+            
+            <!-- Línea de progreso -->
+            <div class="linea-progreso"></div>
+            
+            <!-- Paso 4: Pago -->
+            <div class="paso-compra">
+                <div class="icono-paso">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                      
+
+                <span>Pago</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Banner decorativo rosa -->
+    <div class="banner-rosa"></div>
+    
+    <!-- Botón para seguir comprando (volver atrás) -->
+    <a href="{%url 'paginaprincipal' %}" class="boton-volver">Seguir comprando</a>
+    
+    <!-- Contenedor principal del carrito -->
+    <div class="contenedor-carrito">
+        <!-- Sección de productos -->
+        <div class="productos-carrito">
+            <table class="tabla-productos">
+                <!-- Encabezados de la tabla -->
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">Producto (5)</th>
+                        <th style="width: 20%;">CANTIDAD</th>
+                        <th style="width: 10%;">PRECIO</th>
+                        <th style="width: 10%;"></th>
+                    </tr>
+                </thead>
+                
+                <!-- Cuerpo de la tabla con los productos -->
+                <tbody>
+                    <!-- Primer producto: TOP DE UN HOMBRO -->
+                    <tr class="item-producto">
+                        <td class="info-producto">
+                            <div style="display: flex;">
+                                <!-- Imagen del producto -->
+                                <div class="imagen-producto">
+                                    <img src="{% static 'Img/TOPHOMBRO.PNG' %}" alt="Falda negra">
+                                </div>
+                                <!-- Información del producto -->
+                                <div style="padding-left: 10px;">
+                                    <div class="nombre-producto">TOP DE UN HOMBRO</div>
+                                    <!-- Opciones de talla -->
+                                    <div class="opciones-producto">
+                                        <div>TALLA:</div>
+                                        <div class="opciones-talla">
+                                            <span class="opcion-talla">XS</span>
+                                            <span class="opcion-talla seleccionada">S</span>
+                                            <span class="opcion-talla">M</span>
+                                            <span class="opcion-talla">L</span>
+                                        </div>
+                                    </div>
+                                    <!-- Opción de color -->
+                                    <div class="opciones-producto">
+                                        <div>COLOR: Negro</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <!-- Control de cantidad -->
+                        <td>
+                            <div class="controles-cantidad">
+                                <button class="boton-cantidad">−</button>
+                                <input type="text" class="entrada-cantidad" value="1">
+                                <button class="boton-cantidad">+</button>
+                            </div>
+                        </td>
+                        <!-- Precio del producto -->
+                        <td class="precio-producto">$95.000</td>
+                        <!-- Botón para eliminar -->
+                        <td>
+                            <button class="boton-eliminar">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 6h18"></path>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <!-- Segundo producto: CORSET DE ENCAJE -->
+                    <tr class="item-producto">
+                        <td class="info-producto">
+                            <div style="display: flex;">
+                                <!-- Imagen del producto -->
+                                <div class="imagen-producto">
+                                    <img src="{% static 'Img/img13.jpg' %}" alt="Corset negro">
+                                </div>
+                                <!-- Información del producto -->
+                                <div style="padding-left: 10px;">
+                                    <div class="nombre-producto">CORSET DE ENCAJE</div>
+                                    <!-- Opciones de talla -->
+                                    <div class="opciones-producto">
+                                        <div>TALLA:</div>
+                                        <div class="opciones-talla">
+                                            <span class="opcion-talla seleccionada">32</span>
+                                            <span class="opcion-talla">34</span>
+                                            <span class="opcion-talla">36</span>
+                                        </div>
+                                    </div>
+                                    <!-- Opción de color -->
+                                    <div class="opciones-producto">
+                                        <div>COLOR: Negro</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <!-- Control de cantidad -->
+                        <td>
+                            <div class="controles-cantidad">
+                                <button class="boton-cantidad">−</button>
+                                <input type="text" class="entrada-cantidad" value="1">
+                                <button class="boton-cantidad">+</button>
+                            </div>
+                        </td>
+                        <!-- Precio del producto -->
+                        <td class="precio-producto">$75.000</td>
+                        <!-- Botón para eliminar -->
+                        <td>
+                            <button class="boton-eliminar">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 6h18"></path>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Sección de resumen del carrito -->
+        <div class="resumen-carrito">
+            <!-- Caja con el resumen y cupón de descuento -->
+            <div class="caja-resumen-carrito">
+                <h3 class="titulo-resumen">Ingresar cupón de descuento</h3>
+                <!-- Entrada para cupón de descuento -->
+                <div class="entrada-cupon">
+                    <input type="text" placeholder="Cupón de descuento">
+                    <button>Aplicar</button>
+                </div>
+                
+                <!-- Desglose del precio -->
+                <div class="fila-resumen">
+                    <span>Subtotal:</span>
+                    <span>$175.000</span>
+                </div>
+                <div class="fila-resumen">
+                    <span>Descuento en productos:</span>
+                    <span>0</span>
+                </div>
+                <!-- Total final -->
+                <div class="fila-resumen total-resumen">
+                    <span>Total</span>
+                    <span>$170.000</span>
+                </div>
+            </div>
+            
+            <!-- Botones de acción -->
+            <a href="{%url 'identificacion' %}" class="boton-continuar" >Continuar</a>
+            <button   class="boton-seguir-comprando">Seguir comprando</button>
+            <!-- Link para vaciar el carrito -->
+            <a href="#" class="vaciar-carrito">Vaciar Carrito</a>
+
+        </div>
+        
+    </div>
+     <!-- Banner decorativo rosa -->
+     <div class="banner-rosa"></div>
+</body>
+</html>

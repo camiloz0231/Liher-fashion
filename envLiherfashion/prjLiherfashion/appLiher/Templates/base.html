@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Sitio</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+      }
+      .contenido-principal {
+        padding: 20px;
+        margin-top: 20px;
+      }
+    </style>
+</head>
+<body>
+  <header>
+    <h1>Liher</h1>
+  </header>
+  <main class="contenido-principal">
+    {% block content %}
+      <p>Este es el contenido por defecto.</p>
+    {% endblock %}
+  </main>
+  <footer>
+    <p>&copy; gol de colombia </p>
+  </footer>
+</body>
+</html>
